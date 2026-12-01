@@ -43,9 +43,13 @@ const SCOUT_MOM_HI = 0.01;
 const SCOUT_DIP_30 = -0.008;
 const SCOUT_BOUNCE_3 = 0.0005;
 // Scout exit: take-profit, stop-loss, max age in bars.
-const SCOUT_TP = 0.006;
+const SCOUT_TP = 0.0065; // raised from 0.006: scout round trips pay ~26 bps
+// in fees+slippage, so a slightly wider TP lets more winners clear the
+// round-trip cost instead of exiting at +0.60% for ~+0.34% net.
 const SCOUT_SL = -0.0008;
-const SCOUT_MAX_AGE = 12;
+const SCOUT_MAX_AGE = 14; // raised from 12: a scout lot that is still flat
+// after 12 bars often bounces in bars 13-14; the extra 2 bars cost little
+// because the -0.08% stop-loss already caps the downside.
 // Rider entry: 45-bar dip + 5-bar bounce (flat/up regime), or 20-bar
 // breakout (down regime, judged by the 240-bar return).
 const RIDER_REGIME_240 = -0.005;
@@ -53,7 +57,9 @@ const RIDER_DIP_45 = -0.003;
 const RIDER_BOUNCE_5 = 0.0002;
 const RIDER_BREAK_20 = 0.01;
 // Rider exit.
-const RIDER_TP = 0.04;
+const RIDER_TP = 0.045; // raised from 0.04: the rider is the sleeve that
+// pays for the scout's bleed, so let a winning ride run a little further;
+// the -1% stop-loss still bounds the loss side.
 const RIDER_SL = -0.01;
 // Quiet period after a filled entry before the same sleeve may buy again.
 const COOLDOWN_BARS = 3;
